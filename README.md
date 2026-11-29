@@ -1260,8 +1260,9 @@ require("jupynvim").setup({
   core_path = nil,
 
   -- Per-action keymap overrides. A string replaces the default lhs, a table
-  -- sets the lhs and the mode, and `false` disables the binding. The full
-  -- action list lives in lua/jupynvim/notebook/keymaps.lua. <S-CR> and
+  -- sets the lhs, the mode and/or the description shown by which-key and
+  -- friends, and `false` disables the binding. The full action list lives
+  -- in lua/jupynvim/notebook/keymaps.lua. <S-CR> and
   -- <C-CR> are bound in normal and insert mode; a replacement that starts
   -- with a printable key, like a space leader, stays out of insert mode
   -- unless you pass `mode`, so typing that key in a cell never stalls.
@@ -1271,6 +1272,9 @@ require("jupynvim").setup({
     --
     -- example: rebind run-and-stay and pick its modes yourself
     -- run_stay = { mode = { "n", "i" }, lhs = "<C-s>" },
+    --
+    -- example: keep the key, translate its which-key description
+    -- run_all = { desc = "Run all cells" },
     --
     -- example: disable move-cell-up
     -- move_up = false,

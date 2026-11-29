@@ -6,6 +6,7 @@
 --     keymaps = {
 --       run_advance = "<leader>jr",                      -- replace the lhs
 --       run_stay = { lhs = "<leader>js", mode = "n" },   -- lhs and mode
+--       run_all = { desc = "Run everything" },           -- just the description
 --       move_up = false,                                 -- disable a binding
 --     },
 --     disable_default_keymaps = false,  -- set true to skip ALL defaults
@@ -104,16 +105,18 @@ local function starts_printable(lhs)
   return b ~= nil and b >= 0x20 and b ~= 0x7f and b ~= 0x80
 end
 
--- Resolve an action's lhs and mode from its default and the user's override.
--- Returns nil when the action should not be bound.
+-- Resolve an action's lhs, mode and description from its default and the
+-- user's override. Returns nil when the action should not be bound.
 local function resolve(def, override)
   if override == false then return nil end
   local lhs, mode, mode_given = def.lhs, def.mode, false
+  local desc = def.desc
   if type(override) == "string" then
     lhs = override
   elseif type(override) == "table" then
     if override.lhs ~= nil then lhs = override.lhs end
     if override.mode ~= nil then mode, mode_given = override.mode, true end
+    if type(override.desc) == "string" and override.desc ~= "" then desc = override.desc end
   end
   -- #30: the default modes of run_stay and run_advance include insert. Keep
   -- that for their own keys, but not for a leader or other printable prefix,
@@ -122,7 +125,7 @@ local function resolve(def, override)
      and type(lhs) == "string" and starts_printable(lhs) then
     mode = vim.tbl_filter(function(m) return m ~= "i" end, mode)
   end
-  return lhs, mode
+  return lhs, mode, desc
 end
 
 -- The normal-mode key that `name` is bound to under `cfg`, for a hint like
@@ -146,14 +149,14 @@ local function bind_all(buf, api)
   local cfg = api.config or {}
   local overrides = cfg.keymaps or {}
   for name, def in pairs(M.defaults) do
-    local lhs, mode = resolve(def, overrides[name])
+    local lhs, mode, desc = resolve(def, overrides[name])
     local builder = actions[name]
     if lhs ~= nil and builder and not (type(mode) == "table" and #mode == 0) then
       -- keymap.set throws on an unknown mode or an empty lhs. Uncaught, that
       -- aborted M.open halfway and left the notebook half set up. A bad
       -- override now falls back to the default binding, and says so once the
       -- open has redrawn, or the redraw would wipe the message.
-      local opts = { buffer = buf, silent = true, desc = def.desc }
+      local opts = { buffer = buf, silent = true, desc = desc or def.desc }
       local ok, err = pcall(vim.keymap.set, mode, lhs, builder(buf, api), opts)
       if not ok then
         pcall(vim.keymap.set, def.mode, def.lhs, builder(buf, api), opts)
