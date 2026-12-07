@@ -7,7 +7,7 @@ It tracks upstream closely and only carries a few small, upstream-shaped tweaks.
 | --- | --- |
 | upstream | `https://github.com/sheng-tse/jupynvim.git` |
 | this fork  | `git@github.com:huayue5201/jupynvim.git` |
-| synced to  | `86a47c6` — `chore: release v0.5.0-beta.2` |
+| synced to  | `107f1fc` — `fix: send the kernel a character-based cursor_pos in completion and hover (#52)` |
 
 ## Local changes (on top of upstream)
 
