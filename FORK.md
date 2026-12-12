@@ -7,14 +7,14 @@ It tracks upstream closely and only carries a few small, upstream-shaped tweaks.
 | --- | --- |
 | upstream | `https://github.com/sheng-tse/jupynvim.git` |
 | this fork  | `git@github.com:huayue5201/jupynvim.git` |
-| synced to  | `107f1fc` — `fix: send the kernel a character-based cursor_pos in completion and hover (#52)` |
+| synced to  | `afcbadd` — `docs: make the readme a short guide for new users (#54)`, on top of `4f50d38` (#53) |
 
 ## Local changes (on top of upstream)
 
 ### 1. `feat(notebook): highlight the selected cell's whole frame`
 
 `lua/jupynvim/notebook/render.lua`, `lua/jupynvim/notebook/cellmode.lua`,
-`tests/spec/cells/cellui_spec.lua`, `README.md`
+`tests/spec/cells/cellui_spec.lua`, `docs/notebooks.md`
 
 In cell command mode the cursor is hidden (deliberate), so the only feedback
 about which cell is focused used to be the 1-column `▌` bar in the gutter.
@@ -43,7 +43,7 @@ Implementation notes:
 ### 2. `feat(keymaps): let an override change only the description`
 
 `lua/jupynvim/notebook/keymaps.lua`, `tests/spec/cells/keymap_override_spec.lua`,
-`README.md`
+`README.md` ("Change a key"), `docs/configuration.md`
 
 `setup({ keymaps = { ... } })` used to need `lhs` to touch a binding. An entry
 may now carry `desc` alone, so a description can be reworded (e.g. translated)
